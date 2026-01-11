@@ -1,0 +1,161 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+body { 
+    background-color: #121212; 
+    color: white; 
+    font-family: 'Poppins', sans-serif; 
+    overflow-x: hidden; 
+}
+
+/* Efek Overlap */
+.card-container { 
+    position: relative; 
+    width: 220px; 
+    height: 260px; 
+    margin-bottom: 20px; 
+}
+
+.bg-box {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 75%; /* Kotak warna di belakang */
+    border-radius: 25px;
+    z-index: 1;
+    transition: all 0.3s ease;
+}
+
+.product-img {
+    position: absolute;
+    top: 5%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2; /* Gambar di depan */
+    height: 95%;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.card-container:hover .product-img { 
+    transform: translateX(-50%) scale(1.05); 
+}
+
+.card-container:hover .bg-box {
+    transform: scale(1.03);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* Modal Bottom Sheet */
+#cartSheet {
+    position: fixed;
+    bottom: -100%;
+    left: 0;
+    right: 0;
+    background: #FFF9C4; 
+    color: black;
+    border-top-left-radius: 40px;
+    border-top-right-radius: 40px;
+    transition: bottom 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 50;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 30px 20px;
+    box-shadow: 0 -10px 25px rgba(0,0,0,0.5);
+}
+
+#cartSheet.active { 
+    bottom: 0; 
+}
+
+.overlay {
+    position: fixed;
+    top: 0; 
+    left: 0; 
+    right: 0; 
+    bottom: 0;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(4px);
+    display: none;
+    z-index: 40;
+}
+
+.qty-btn {
+    transition: all 0.2s ease;
+}
+
+.qty-btn:hover {
+    transform: scale(1.1);
+}
+
+.quantity-controls input[type="number"] {
+    -moz-appearance: textfield;
+}
+
+.qty-input {
+    -webkit-appearance: none;
+    -moz-appearance: textfield;
+    background-color: #f59e0b;
+    border-radius: 0.5rem;
+    border: none;
+    outline: none;
+    color: black;
+}
+
+#cartItems .qty-input {
+    width: 4rem;
+    height: 2rem;
+    text-align: center;
+    background-color: #f59e0b;
+    border-radius: 0.5rem;
+    border: none;
+    outline: none;
+    color: black;
+    padding: 0;
+}
+
+.qty-input:focus {
+    outline: 2px solid #d97706;
+}
+
+.quantity-controls input[type="number"]::-webkit-outer-spin-button,
+.quantity-controls input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+#cartBadge {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    top: -10px;
+    right: -10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    line-height: 1;
+}
+
+.ad-image-container {
+    z-index: 45; /* Slightly lower than cart overlay but higher than content */
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.ad-image-container img {
+    max-height: 130px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* Mobile responsiveness - ad moves to bottom left */
+@media (max-width: 768px) {
+    .ad-image-container {
+        left: 1rem;
+        transform: none;
+        max-height: 130px;
+        max-width: 280px;
+    }
+}

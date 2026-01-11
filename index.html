@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Craz Menu Minuman</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="flex flex-col items-center py-10">
+        <img src="images/logo.webp" alt="Craz Logo" class="h-20 mb-2">
+        <h2 class="text-3xl font-bold">Menu Minuman</h2>
+    </div>
+
+    <div class="flex flex-wrap justify-center gap-12 p-5 mb-24">
+        
+        <div class="flex flex-col items-center">
+            <div class="card-container">
+                <div class="bg-box bg-purple-900"></div>
+                <img src="images/minuman-ubi.webp" class="product-img" alt="Es Ubi">
+            </div>
+            <div class="text-left w-full pl-2">
+                <p class="font-bold text-lg">Es Ubi Creamy</p>
+                <p class="text-sm text-gray-400 font-bold">Rp. 5000</p>
+                <div class="quantity-controls flex items-center gap-2 mt-3">
+                    <span class="text-xs font-bold">Qty</span>
+                    <input type="number" id="qty-ubi" class="qty-input w-12 h-8 text-center bg-yellow-400 rounded-lg border-0" value="1" min="1" style="-moz-appearance: textfield;">
+                    <button onclick="addToCart('Es Ubi Creamy', 5000, 'images/minuman-ubi.webp', 'ubi')" class="ml-2 bg-yellow-400 text-black p-1 px-3 rounded-lg flex items-center gap-2 hover:bg-yellow-300 transition">
+                        🛒 <span class="text-xs font-bold">Add to Cart</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex flex-col items-center">
+            <div class="card-container">
+                <div class="bg-box bg-yellow-600"></div>
+                <img src="images/minuman-pisang.webp" class="product-img" alt="Es Pisang">
+            </div>
+            <div class="text-left w-full pl-2">
+                <p class="font-bold text-lg">Es Pisang Creamy</p>
+                <p class="text-sm text-gray-400 font-bold">Rp. 5000</p>
+                <div class="quantity-controls flex items-center gap-2 mt-3">
+                    <span class="text-xs font-bold">Qty</span>
+                    <input type="number" id="qty-pisang" class="qty-input w-12 h-8 text-center bg-yellow-400 rounded-lg border-0" value="1" min="1" style="-moz-appearance: textfield;">
+                    <button onclick="addToCart('Es Pisang Creamy', 5000, 'images/minuman-pisang.webp', 'pisang')" class="ml-2 bg-yellow-400 text-black p-1 px-3 rounded-lg flex items-center gap-2 hover:bg-yellow-300 transition">
+                        🛒 <span class="text-xs font-bold">Add to Cart</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex flex-col items-center">
+            <div class="card-container">
+                <div class="bg-box bg-orange-900"></div>
+                <img src="images/minuman-coklat.webp" class="product-img" alt="Es Coklat">
+            </div>
+            <div class="text-left w-full pl-2">
+                <p class="font-bold text-lg">Es Coklat Creamy</p>
+                <p class="text-sm text-gray-400 font-bold">Rp. 5000</p>
+                <div class="quantity-controls flex items-center gap-2 mt-3">
+                    <span class="text-xs font-bold">Qty</span>
+                    <input type="number" id="qty-coklat" class="qty-input w-12 h-8 text-center bg-yellow-400 rounded-lg border-0" value="1" min="1" style="-moz-appearance: textfield;">
+                    <button onclick="addToCart('Es Coklat Creamy', 5000, 'images/minuman-coklat.webp', 'coklat')" class="ml-2 bg-yellow-400 text-black p-1 px-3 rounded-lg flex items-center gap-2 hover:bg-yellow-300 transition">
+                        🛒 <span class="text-xs font-bold">Add to Cart</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div onclick="toggleCart()" class="fixed bottom-8 right-8 bg-[#FFF9C4] p-4 rounded-2xl cursor-pointer shadow-2xl hover:scale-110 transition active:scale-95">
+        <span class="text-2xl text-black">🛒</span>
+        <span id="cartBadge" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full h-6 w-6 flex items-center leading-none justify-center" style="display: none;">0</span>
+    </div>
+
+    <div class="ad-image-container bg-transparent">
+        <a href="https://wa.me/628883204563?text=Saya%20tertarik%20dengan%20pembuatan%20website" target="_blank">
+            <img src="images/ads-website.webp" alt="Advertisement" class="h-30 w-30 object-contain cursor-pointer hover:opacity-90 transition-opacity">
+        </a>
+    </div>
+
+    <div id="overlay" class="overlay" onclick="toggleCart()"></div>
+
+    <div id="cartSheet">
+        <div class="w-20 h-1.5 bg-gray-400 rounded-full mx-auto mb-8"></div>
+        <div id="cartItems" class="space-y-6">
+            </div>
+
+        <div class="mt-10 pt-6 flex justify-between items-center border-t border-gray-300">
+            <div>
+                <p class="text-xs uppercase tracking-widest text-gray-500">Total Tagihan</p>
+                <p class="text-2xl font-black" id="grandTotal">Rp. 0</p>
+            </div>
+            <button onclick="checkout()" class="bg-black text-white rounded-full flex items-center overflow-hidden hover:opacity-90 transition">
+                <span class="px-6 py-3 font-bold text-lg bg-yellow-400 text-black">Checkout</span>
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    
+</body>
+</html>
